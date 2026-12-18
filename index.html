@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#F4F8FC" />
+  <title>EDUHUB | Asystentka Stomatologiczna (MED.01)</title>
+  <style>
+    :root {
+      --bg: #F4F8FC;
+      --surface: #FFFFFF;
+      --surface-soft: #F8FBFF;
+      --text: #172D46;
+      --muted: #64748B;
+      --primary: #0D9488;
+      --primary-hover: #0F766E;
+      --primary-soft: #E6F7F5;
+      --blue-soft: #EAF1FF;
+      --border: #E2E8F0;
+      --green: #16A34A;
+      --green-soft: #DCFCE7;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --red: #DC2626;
+      --red-soft: #FEE2E2;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 6px 24px rgba(23, 45, 70, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      padding-bottom: 84px;
+    }
+
+    .header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1120px; margin: 0 auto; padding: 12px 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+    .logo {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg, #0D9488, #0284C7);
+      color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 0.95rem;
+    }
+    .brand h1 { font-size: 0.95rem; font-weight: 800; line-height: 1.2; }
+    .brand p { font-size: 0.7rem; color: var(--muted); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .pill {
+      padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .xp-pill { background: var(--blue-soft); color: var(--text); border: 1px solid #D6E4FF; }
+    .coffee-pill { background: var(--amber-soft); color: #92400E; border: 1px solid #FDE68A; }
+
+    .top-nav {
+      display: none; max-width: 1120px; margin: 0 auto; padding: 8px 18px 0; gap: 6px;
+    }
+    @media (min-width: 768px) {
+      .top-nav { display: flex; }
+      body { padding-bottom: 40px; }
+      .bottom-nav { display: none !important; }
+    }
+    .nav-tab {
+      background: transparent; border: none; color: var(--muted);
+      padding: 9px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+    }
+    .nav-tab.active { background: var(--primary-soft); color: var(--primary); }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 20px 18px; }
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, #EAF1FF 100%);
+      border: 1px solid var(--border); border-radius: 24px; padding: 28px 24px;
+      margin-bottom: 22px; box-shadow: var(--shadow);
+    }
+    .hero h2 { font-size: clamp(1.4rem, 2.5vw, 1.9rem); font-weight: 800; margin-bottom: 8px; }
+    .hero p { color: var(--muted); font-size: 0.95rem; max-width: 640px; margin-bottom: 18px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px;
+    }
+    .card h3, .card h4 { color: var(--text); }
+    .card p { color: var(--muted); font-size: 0.9rem; flex: 1; }
+
+    .badge {
+      display: inline-block; width: fit-content; font-size: 0.7rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.3px;
+    }
+    .b-teal { background: var(--primary-soft); color: var(--primary); }
+    .b-ok { background: var(--green-soft); color: #166534; }
+    .b-amber { background: var(--amber-soft); color: #92400E; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; text-decoration: none; transition: 0.16s;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+
+    .progress-track { height: 8px; background: #EEF2F7; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #0D9488, #0284C7); width: 0%; transition: 0.4s; }
+
+    .content-box {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 10px; font-size: 0.92rem;
+    }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 13px 15px; margin-top: 8px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+      background: var(--surface-soft); color: var(--text); font-size: 0.9rem; cursor: pointer;
+    }
+    .opt-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .fb { margin-top: 10px; padding: 12px 14px; border-radius: var(--radius-sm); font-size: 0.88rem; }
+    .fb-ok { background: var(--green-soft); border-left: 4px solid var(--green); color: #166534; }
+    .fb-err { background: var(--red-soft); border-left: 4px solid var(--red); color: #991B1B; }
+
+    .flashcard {
+      background: var(--surface); border: 2px solid var(--primary); border-radius: 20px;
+      padding: 40px 20px; text-align: center; cursor: pointer; min-height: 210px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
+      background: rgba(255, 255, 255, 0.96); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); z-index: 60;
+    }
+    .bnav-btn {
+      background: transparent; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 0.68rem; font-weight: 600; gap: 2px; cursor: pointer;
+    }
+    .bnav-btn span { font-size: 1.2rem; }
+    .bnav-btn.active { color: var(--primary); }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="https://hgrzyb01-oss.github.io/EduHub/" class="brand" target="_blank" rel="noopener">
+      <div class="logo">EH</div>
+      <div>
+        <h1>EDUHUB | ASYSTENTKA STOMATOLOGICZNA</h1>
+        <p>Kwalifikacja MED.01 • Nauka i symulator</p>
+      </div>
+    </a>
+    <div class="header-actions">
+      <a class="pill coffee-pill" href="https://buycoffee.to/dashboard" target="_blank" rel="noopener">☕ Wesprzyj</a>
+      <span class="pill xp-pill" id="xpBadge">Poz. 1 • 0 XP</span>
+    </div>
+  </div>
+</header>
+
+<nav class="top-nav">
+  <button class="nav-tab active" data-view="home" onclick="switchView('home')">🏠 Panel</button>
+  <button class="nav-tab" data-view="modules" onclick="switchView('modules')">📚 Moduły (6)</button>
+  <button class="nav-tab" data-view="sim" onclick="switchView('sim')">🦷 Symulator (A–E)</button>
+  <button class="nav-tab" data-view="flash" onclick="switchView('flash')">🗂️ Fiszki</button>
+</nav>
+
+<main>
+  <!-- PANEL -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <span class="badge b-teal" style="margin-bottom:10px;">MED.01 • Praktyczna nauka</span>
+      <h2>Asystentka Stomatologiczna</h2>
+      <p>Przygotowanie gabinetu, praca na cztery ręce, sterylizacja narzędzi, zarabianie materiałów oraz dokumentacja medyczna – wszystko za darmo i offline.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="switchView('modules')">📚 Przejdź do modułów</button>
+        <button class="btn" onclick="switchView('sim')">🦷 Symulator gabinetu</button>
+        <button class="btn" onclick="switchView('flash')">🗂️ Fiszki Leitnera</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <span class="badge b-teal">Twój postęp</span>
+        <h3 id="progressText">0 / 6 modułów ukończonych</h3>
+        <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+        <p>Ukończ wszystkie moduły, aby solidnie przygotować się do egzaminu MED.01.</p>
+      </div>
+      <div class="card">
+        <span class="badge b-amber">Wskazówka na dziś</span>
+        <h4>Zasada stref w pracy na 4 ręce</h4>
+        <p>Asystentka pracuje zwykle w strefie od godziny 2 do 4 (przy pacjencie leżącym i lekarzu praworęcznym), a przekazywanie narzędzi odbywa się w strefie wymiany.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODUŁY -->
+  <section id="view-modules" class="view">
+    <div id="modulesList">
+      <h2 style="margin-bottom:16px;">Program nauczania (6 modułów)</h2>
+      <div class="grid" id="modulesGrid"></div>
+    </div>
+    <div id="moduleDetail" style="display:none;"></div>
+  </section>
+
+  <!-- SYMULATOR -->
+  <section id="view-sim" class="view">
+    <h2 style="margin-bottom:16px;">Symulator: Praca w gabinecie (A–E)</h2>
+    <div class="grid" id="simGrid"></div>
+    <div id="simBox" class="card" style="display:none;margin-top:18px;border:2px solid var(--primary);"></div>
+  </section>
+
+  <!-- FISZKI -->
+  <section id="view-flash" class="view">
+    <h2 style="margin-bottom:10px;">Fiszki – System Leitnera</h2>
+    <p id="flashStats" style="color:var(--muted);margin-bottom:14px;font-size:0.9rem;"></p>
+    <div class="flashcard" onclick="flipCard()">
+      <span class="badge b-teal" id="flashBadge">MED.01</span>
+      <h3 id="flashText" style="max-width:580px;"></h3>
+      <p id="flashHint" style="color:var(--muted);font-size:0.82rem;">Dotknij karty, aby odwrócić</p>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+      <button class="btn" style="color:var(--red);border-color:var(--red);" onclick="rateCard(1)">❌ Nie umiem</button>
+      <button class="btn" style="color:var(--amber);border-color:var(--amber);" onclick="rateCard(2)">🤔 Kojarzę</button>
+      <button class="btn btn-primary" onclick="rateCard(3)">✅ Umiem (+5 XP)</button>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="bnav-btn active" data-view="home" onclick="switchView('home')"><span>🏠</span>Panel</button>
+  <button class="bnav-btn" data-view="modules" onclick="switchView('modules')"><span>📚</span>Moduły</button>
+  <button class="bnav-btn" data-view="sim" onclick="switchView('sim')"><span>🦷</span>Symulator</button>
+  <button class="bnav-btn" data-view="flash" onclick="switchView('flash')"><span>🗂️</span>Fiszki</button>
+</nav>
+
+<script>
+const Store = {
+  getXP() { try { return parseInt(localStorage.getItem("eduhub_xp") || "0", 10) || 0; } catch (e) { return 0; } },
+  addXP(n) {
+    const v = this.getXP() + n;
+    try { localStorage.setItem("eduhub_xp", String(v)); } catch (e) {}
+    updateXP();
+  },
+  get(k, f) { try { const v = localStorage.getItem("eduhub_dent_" + k); return v ? JSON.parse(v) : f; } catch (e) { return f; } },
+  set(k, v) { try { localStorage.setItem("eduhub_dent_" + k, JSON.stringify(v)); } catch (e) {} }
+};
+
+const MODULES = [
+  {
+    id: 1, icon: "🪑", title: "Przygotowanie gabinetu i unitu",
+    summary: "Sprawdzanie unitu, lamp, ssaka, ślinociągu oraz ergonomia pracy.",
+    lesson: "Przed przyjęciem pierwszego pacjenta należy przepłukać końcówki wodą, sprawdzić ciśnienie powietrza, działanie lampy zabiegowej, ssaka i ślinociągu oraz zdezynfekować powierzchnie dotykowe.",
+    tip: "Zawsze przygotuj jednorazowy kubeczek, śliniak z łańcuszkiem, ssak/ślinociąg oraz sterylny zestaw diagnostyczny (lusterko, zgłębnik, pęseta).",
+    quiz: { q: "Co wchodzi w skład podstawowego zestawu diagnostycznego?", o: ["Lusterko, zgłębnik, pęseta", "Kleszcze, dźwignia, dłuto", "Wiertarka, kątnica, skalpel"], a: 0, e: "Zestaw diagnostyczny to lusterko stomatologiczne, zgłębnik i pęseta." }
+  },
+  {
+    id: 2, icon: "🧼", title: "Dezynfekcja i sterylizacja (autoklaw)",
+    summary: "Ciąg sterylizacyjny, testy biologiczne i chemiczne, przechowywanie pakietów.",
+    lesson: "Narzędzia wielorazowe po użyciu trafiają do dezynfekcji wstępnej, następnie mycia, suszenia, kontroli, pakowania w rękawy papierowo-foliowe i sterylizacji w autoklawie parowym (klasa B, np. 134°C).",
+    tip: "Na każdym pakiecie musi znaleźć się data sterylizacji, data ważności oraz inicjały osoby pakującej.",
+    quiz: { q: "Jaka jest standardowa temperatura sterylizacji narzędzi w autoklawie parowym?", o: ["100°C", "134°C", "60°C"], a: 1, e: "W autoklawie klasy B najczęściej stosuje się 134°C (lub 121°C dla wrażliwych materiałów)." }
+  },
+  {
+    id: 3, icon: "🤝", title: "Praca na cztery ręce (ergonomia)",
+    summary: "Strefy pracy wokół fotela, przekazywanie narzędzi, obsługa ssaka.",
+    lesson: "Metoda pracy na cztery ręce minimalizuje ruchy lekarza i asystentki. Narzędzia przekazuje się uchwytem do dłoni lekarza w strefie wymiany, nigdy ponad oczami pacjenta.",
+    tip: "Ssak trzymaj pewnie i odciągaj policzek/język pacjenta, utrzymując czyste pole widzenia.",
+    quiz: { q: "Gdzie przekazuje się narzędzia podczas pracy na cztery ręce?", o: ["Nad oczami pacjenta", "W strefie wymiany (pod brodą/obok ust pacjenta)", "Za głową lekarza"], a: 1, e: "Strefa wymiany zwiększa bezpieczeństwo i oszczędza czas." }
+  },
+  {
+    id: 4, icon: "🧪", title: "Materiały stomatologiczne i masy",
+    summary: "Zarabianie cementów, mas wyciskowych (alginat, silikon) oraz kompozyty.",
+    lesson: "Masy alginatowe zarabia się w misce gumowej szpatułką zgodnie z proporcjami producenta, wycisk należy wypłukać i zdezynfekować przed wysłaniem do laboratorium. Kompozyty przechowuje się z dala od światła.",
+    tip: "Cementy fosforanowe i szkłojonomerowe zarabia się na odpowiednich płytkach/bloczkach do jednolitej konsystencji.",
+    quiz: { q: "Co należy zrobić z wyciskiem alginatowym po wyjęciu z jamy ustnej?", o: ["Zostawić na słońcu", "Opłukać, zdezynfekować i zabezpieczyć przed wyschnięciem", "Włożyć do autoklawu 134°C"], a: 1, e: "Alginat łatwo traci wodę i ulega deformacji – nie wolno go sterylizować w wysokiej temperaturze." }
+  },
+  {
+    id: 5, icon: "📋", title: "Dokumentacja i zapis diagramu (FDI)",
+    summary: "System oznaczania zębów FDI, prowadzenie karty pacjenta i RODO.",
+    lesson: "W systemie FDI (dwucyfrowym) pierwsza cyfra oznacza kwadrant (1–4 zęby stałe, 5–8 mleczne), a druga numer zęba (1–8). Np. 16 to górna prawa pierwsza trzonowa.",
+    tip: "Zapisuj wszystko czytelnie i na bieżąco – dyktowanie przez lekarza wymaga szybkiej reakcji.",
+    quiz: { q: "Co oznacza oznaczenie zęba 21 w systemie FDI?", o: ["Górny lewy siekacz przyśrodkowy (stały)", "Dolny prawy ząb mądrości", "Ząb mleczny"], a: 0, e: "Kwadrant 2 to górna lewa ćwiartka, 1 to siekacz przyśrodkowy." }
+  },
+  {
+    id: 6, icon: "🛡️", title: "BHP, odpady medyczne i nagłe stany",
+    summary: "Segregacja odpadów (czerwone worki), ekspozycja zawodowa, omdlenie.",
+    lesson: "Odpady zakaźne (skrwawione gaziki, rękawiczki) wyrzuca się do czerwonych worków, a odpady ostre (igły, ostrza) do sztywnych, czerwonych pojemników. Worki zapełnia się max. do 2/3 objętości.",
+    tip: "W razie zakłucia igłą: nie wyciskaj krwi na siłę, przemyj wodą z mydłem, zdezynfekuj i natychmiast zgłoś zdarzenie.",
+    quiz: { q: "Do czego wyrzuca się zużyte igły iniekcyjne?", o: ["Do zwykłego czarnego worka", "Do sztywnego czerwonego pojemnika na odpady ostre", "Do niebieskiego worka"], a: 1, e: "Odpady ostre muszą trafić do twardych pojemników odpornych na przekłucie." }
+  }
+];
+
+const SCENARIOS = [
+  { id: "A", title: "Pacjent mdleje na fotelu", desc: "Podczas znieczulenia pacjent staje się blady, poci się i traci przytomność.", opts: [
+    { t: "Przerwać zabieg, ułożyć fotel w pozycji leżącej z uniesionymi nogami (Trendelenburga), udrożnić drogi oddechowe i wezwać pomoc.", ok: true, msg: "Bardzo dobra reakcja! Zapewnia dopływ krwi do mózgu. (+25 XP)" },
+    { t: "Posadzić pacjenta pionowo i kazać mu pić wodę.", ok: false, msg: "Błąd – pozycja pionowa pogarsza niedokrwienie mózgu, a pojenie nieprzytomnego grozi zachłyśnięciem." }
+  ]},
+  { id: "B", title: "Zakłucie używaną igłą", desc: "Podczas porządkowania tacki doszło do zakłucia palca igłą po pacjencie.", opts: [
+    { t: "Zakleić plastrem i dokończyć dzień pracy bez zgłaszania.", ok: false, msg: "Błąd krytyczny – wymaga to protokołu poekspozycyjnego!" },
+    { t: "Umyć ranę wodą z mydłem, zdezynfekować, zabezpieczyć i natychmiast zgłosić lekarzowi/procedura poekspozycyjna.", ok: true, msg: "Wzorowe postępowanie BHP! (+25 XP)" }
+  ]},
+  { id: "C", title: "Awaria autoklawu (nieprawidłowy test)", desc: "Pasek wskaźnikowy po cyklu sterylizacji nie zmienił koloru na prawidłowy.", opts: [
+    { t: "Uznać pakiet za niesterylny, nie używać narzędzi, powtórzyć procedurę i zgłosić usterkę.", ok: true, msg: "Bezpieczeństwo pacjenta jest najważniejsze! (+25 XP)" },
+    { t: "Użyć narzędzi, bo przecież było słychać, że autoklaw pracował.", ok: false, msg: "Błąd krytyczny – brak gwarancji sterylności grozi zakażeniem krzyżowym." }
+  ]},
+  { id: "D", title: "Segregacja odpadów po ekstrakcji", desc: "Na tacy zostały skrwawione gaziki i zużyta igła.", opts: [
+    { t: "Wszystko wrzucić razem do czarnego worka.", ok: false, msg: "Błąd – to odpady medyczne zakaźne i ostre." },
+    { t: "Gaziki do czerwonego worka (zakaźne), a igłę do sztywnego czerwonego pojemnika (ostre).", ok: true, msg: "Idealna segregacja zgodna z przepisami! (+25 XP)" }
+  ]},
+  { id: "E", title: "Zapis zęba w karcie", desc: "Lekarz dyktuje: „próchnica na dolnej prawej szóstce stałej”. Jaki symbol FDI wpisujesz?", opts: [
+    { t: "46", ok: true, msg: "Zgadza się! Kwadrant 4 to dół prawy, 6 to pierwsza trzonowa. (+25 XP)" },
+    { t: "16", ok: false, msg: "Błąd – 16 to górna prawa szóstka." }
+  ]}
+];
+
+const FLASH = [
+  { id: "f1", q: "FDI: Kwadrant 1", a: "Górna prawa ćwiartka (zęby stałe)" },
+  { id: "f2", q: "FDI: Kwadrant 3", a: "Dolna lewa ćwiartka (zęby stałe)" },
+  { id: "f3", q: "Zestaw diagnostyczny", a: "Lusterko, zgłębnik, pęseta" },
+  { id: "f4", q: "Czerwony sztywny pojemnik", a: "Odpady medyczne ostre (igły, skalpele)" },
+  { id: "f5", q: "Do jakiej objętości zapełnia się worki z odpadami?", a: "Maksymalnie do 2/3 objętości" },
+  { id: "f6", q: "Autoklaw klasy B – temperatura standardowa", a: "134°C (ew. 121°C)" }
+];
+let fIdx = 0, fFlipped = false, fBoxes = Store.get("fboxes", {});
+
+function updateXP() {
+  const xp = Store.getXP();
+  document.getElementById("xpBadge").textContent = `Poz. ${Math.floor(xp / 100) + 1} • ${xp} XP`;
+}
+
+function switchView(v) {
+  document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
+  document.getElementById("view-" + v).classList.add("active");
+  document.querySelectorAll(".nav-tab, .bnav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderModules() {
+  const done = Store.get("done_mods", []);
+  document.getElementById("progressText").textContent = `${done.length} / ${MODULES.length} modułów ukończonych`;
+  document.getElementById("progressBar").style.width = `${Math.round((done.length / MODULES.length) * 100)}%`;
+  document.getElementById("modulesGrid").innerHTML = MODULES.map(m => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:1.6rem;">${m.icon}</span>
+        <span class="badge ${done.includes(m.id) ? "b-ok" : "b-teal"}">${done.includes(m.id) ? "Ukończony ✓" : "Moduł " + m.id}</span>
+      </div>
+      <h4>${m.title}</h4>
+      <p>${m.summary}</p>
+      <button class="btn btn-primary" onclick="openMod(${m.id})">Otwórz →</button>
+    </div>
+  `).join("");
+}
+
+function openMod(id) {
+  const m = MODULES.find(x => x.id === id);
+  document.getElementById("modulesList").style.display = "none";
+  const d = document.getElementById("moduleDetail");
+  d.style.display = "block";
+  d.innerHTML = `
+    <button class="btn" onclick="closeMod()" style="margin-bottom:14px;">← Wszystkie moduły</button>
+    <div class="card">
+      <span class="badge b-teal">Moduł ${m.id} / 6</span>
+      <h2>${m.icon} ${m.title}</h2>
+      <div class="content-box"><strong>Wiedza kluczowa:</strong><br>${m.lesson}</div>
+      <div class="content-box"><strong>Praktyczna wskazówka:</strong><br>${m.tip}</div>
+      <div class="content-box">
+        <strong>Szybki test:</strong> ${m.quiz.q}
+        ${m.quiz.o.map((opt, i) => `<button class="opt-btn" onclick="checkModQ(${m.id},${i})">${opt}</button>`).join("")}
+        <div id="modFb"></div>
+      </div>
+      <button class="btn btn-primary" onclick="completeMod(${m.id})">✔ Oznacz jako ukończony (+30 XP)</button>
+    </div>
+  `;
+}
+
+function closeMod() {
+  document.getElementById("moduleDetail").style.display = "none";
+  document.getElementById("modulesList").style.display = "block";
+  renderModules();
+}
+
+function checkModQ(id, i) {
+  const q = MODULES.find(x => x.id === id).quiz;
+  const ok = i === q.a;
+  const fb = document.getElementById("modFb");
+  fb.className = "fb " + (ok ? "fb-ok" : "fb-err");
+  fb.textContent = (ok ? "Poprawnie! " : "Błąd. ") + q.e;
+  if (ok) Store.addXP(10);
+}
+
+function completeMod(id) {
+  const done = Store.get("done_mods", []);
+  if (!done.includes(id)) {
+    done.push(id);
+    Store.set("done_mods", done);
+    Store.addXP(30);
+    alert(`Moduł ${id} ukończony! +30 XP`);
+  }
+  renderModules();
+}
+
+function renderSims() {
+  const done = Store.get("done_sims", []);
+  document.getElementById("simGrid").innerHTML = SCENARIOS.map((s, i) => `
+    <div class="card">
+      <span class="badge ${done.includes(s.id) ? "b-ok" : "b-teal"}">${done.includes(s.id) ? "Zaliczony ✓" : "Scenariusz " + s.id}</span>
+      <h4>${s.title}</h4>
+      <button class="btn btn-primary" onclick="openSim(${i})">Uruchom →</button>
+    </div>
+  `).join("");
+}
+
+function openSim(i) {
+  const s = SCENARIOS[i];
+  const box = document.getElementById("simBox");
+  box.style.display = "block";
+  box.innerHTML = `
+    <span class="badge b-teal">Scenariusz ${s.id}</span>
+    <h3>${s.title}</h3>
+    <p>${s.desc}</p>
+    ${s.opts.map((o, oi) => `<button class="opt-btn" onclick="ansSim(${i},${oi})">${o.t}</button>`).join("")}
+    <div id="simFb"></div>
+  `;
+  box.scrollIntoView({ behavior: "smooth" });
+}
+
+function ansSim(si, oi) {
+  const s = SCENARIOS[si], opt = s.opts[oi];
+  const fb = document.getElementById("simFb");
+  fb.className = "fb " + (opt.ok ? "fb-ok" : "fb-err");
+  fb.textContent = opt.msg;
+  if (opt.ok) {
+    const done = Store.get("done_sims", []);
+    if (!done.includes(s.id)) {
+      done.push(s.id);
+      Store.set("done_sims", done);
+      Store.addXP(25);
+      renderSims();
+    }
+  }
+}
+
+function renderFlash() {
+  const c = FLASH[fIdx % FLASH.length];
+  fFlipped = false;
+  document.getElementById("flashBadge").textContent = `Pudełko ${fBoxes[c.id] || 1}`;
+  document.getElementById("flashText").textContent = c.q;
+  document.getElementById("flashHint").textContent = "Dotknij karty, aby zobaczyć odpowiedź";
+  let b1 = 0, b2 = 0, b3 = 0;
+  FLASH.forEach(x => { const v = fBoxes[x.id] || 1; if (v === 1) b1++; else if (v === 2) b2++; else b3++; });
+  document.getElementById("flashStats").textContent = `Pudełko 1: ${b1} • Pudełko 2: ${b2} • Pudełko 3: ${b3}`;
+}
+
+function flipCard() {
+  const c = FLASH[fIdx % FLASH.length];
+  fFlipped = !fFlipped;
+  document.getElementById("flashText").textContent = fFlipped ? c.a : c.q;
+  document.getElementById("flashHint").textContent = fFlipped ? "Oceń swoją odpowiedź poniżej" : "Dotknij karty, aby zobaczyć odpowiedź";
+}
+
+function rateCard(lvl) {
+  const c = FLASH[fIdx % FLASH.length];
+  fBoxes[c.id] = lvl;
+  Store.set("fboxes", fBoxes);
+  if (lvl === 3) Store.addXP(5);
+  fIdx++;
+  renderFlash();
+}
+
+updateXP();
+renderModules();
+renderSims();
+renderFlash();
+</script>
+</body>
+</html>
